@@ -9,7 +9,7 @@ permalink: /running
 
 ## Container Builds
 
-Both Docker stages use Python 3.14.4, matching the Python build-and-test workflow. Keep these versions aligned; moving containers to a prerelease interpreter can force dependencies without compatible wheels to build from source.
+Both Docker stages use Python 3.14.11, matching the Python build-and-test workflow. Keep these versions aligned; moving containers to a prerelease interpreter can force dependencies without compatible wheels to build from source.
 
 The Docker builder stage installs compiler tools, the Zstandard development library (`libzstd-dev`), and the libffi development headers (`libffi-dev`). Dependencies may arrive as source archives and need these tools to build. Zstandard's isolated build environment can also build `cffi`, which requires the `ffi.h` header provided by `libffi-dev`. The final runtime image does not include the compiler toolchain.
 
