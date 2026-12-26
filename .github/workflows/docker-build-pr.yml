@@ -56,7 +56,7 @@ jobs:
           if-no-files-found: error
 
       - name: Verify native dependency imports
-        run: docker run --rm --entrypoint python oidc-hunter:test -c "import cffi, zstandard; import oidc_hunter.adk_app"
+        run: docker run --rm --entrypoint python oidc-hunter:test -c "import cffi; from google.adk.models.lite_llm import LiteLlm; import oidc_hunter.adk_app"
 
       - name: Run tests in the runtime image
         run: docker run --rm --volume "${GITHUB_WORKSPACE}/tests:/app/tests:ro" --entrypoint python oidc-hunter:test -m unittest discover
