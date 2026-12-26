@@ -13,8 +13,7 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 # Set the working directory inside the container
 WORKDIR /app
 
-# NOTE: The upstream gitrepoforge Dockerfile template should include these
-# builder dependencies, including libffi-dev for cffi. New Python versions may require
+# Builder dependencies for source builds. New Python versions may require
 # compiling zstandard and its cffi build dependency from source.
 RUN apt-get update && apt-get install -y --no-install-recommends \
     build-essential \
