@@ -9,9 +9,11 @@ permalink: /running
 
 ## Container Builds
 
-Both Docker stages use Python 3.14.11, matching the Python build-and-test workflow. Keep these versions aligned; moving containers to a prerelease interpreter can force dependencies without compatible wheels to build from source.
+Both Docker stages use Python 3.15.2, matching the Python build-and-test workflow. Keep these versions aligned; moving containers to a prerelease interpreter can force dependencies without compatible wheels to build from source.
 
-The Docker builder stage installs compiler tools, the Zstandard development library (`libzstd-dev`), and the libffi development headers (`libffi-dev`). Dependencies may arrive as source archives and need these tools to build. Zstandard's isolated build environment can also build `cffi`, which requires the `ffi.h` header provided by `libffi-dev`. The final runtime image does not include the compiler toolchain.
+The package depends directly on `google-adk` and `litellm` rather than `google-adk[extensions]`, because the `extensions` extra pulls in unrelated third-party integrations (such as `crewai`) and older `litellm` upper bounds that fail dependency resolution on Python 3.15.
+
+The Docker builder stage installs compiler tools, the Zstandard development library (`libzstd-dev`), and the libffi development headers (`libffi-dev`). Dependencies may arrive as source archives and need these tools to build, including `cffi`, which requires the `ffi.h` header provided by `libffi-dev`. The final runtime image does not include the compiler toolchain.
 
 The Dockerfile is managed by gitrepoforge. Its upstream template must retain all three builder dependencies and align the container Python version with CI so regeneration does not reintroduce these build failures.
 
